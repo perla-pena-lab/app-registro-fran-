@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075985">
+  <title>Registro de vehículos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="mark">RV</div>
+      <p class="eyebrow">FORMULARIO DIGITAL</p>
+      <h1>Registro de vehículos</h1>
+      <p class="subtitle">Complete los datos del propietario, del vehículo y adjunte los documentos solicitados.</p>
+    </header>
+
+    <form id="vehicleForm">
+      <section>
+        <h2><span>01</span> Datos del propietario</h2>
+        <div class="fields">
+          <label>Nombre completo<input name="nombre" autocomplete="name" required placeholder="Nombre y apellidos"></label>
+          <label>Cédula<input name="cedula" required placeholder="000-0000000-0"></label>
+          <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required placeholder="809-000-0000"></label>
+        </div>
+      </section>
+      <section>
+        <h2><span>02</span> Datos del vehículo</h2>
+        <div class="fields">
+          <label>Matrícula<input name="matricula" required></label>
+          <label>Placa<input name="placa" required></label>
+          <label>Marca<input name="marca" required></label>
+          <label>Modelo<input name="modelo" required></label>
+          <label>Año<input name="anio" type="number" min="1900" max="2100" required></label>
+          <label>Color<input name="color" required></label>
+        </div>
+      </section>
+      <section>
+        <h2><span>03</span> Documentos y fotografías</h2>
+        <p class="hint">Formatos de imagen: JPG, PNG o WEBP. Máximo 2 MB por archivo.</p>
+        <div class="fields">
+          <label>Fotografía de la cédula<input type="file" name="fotoCedula" accept="image/jpeg,image/png,image/webp" required></label>
+          <label>Fotografía de la matrícula<input type="file" name="fotoMatricula" accept="image/jpeg,image/png,image/webp" required></label>
+          <label>Fotografía del seguro<input type="file" name="fotoSeguro" accept="image/jpeg,image/png,image/webp" required></label>
+          <label>Fotografía frontal del vehículo<input type="file" name="fotoFrontal" accept="image/jpeg,image/png,image/webp" required></label>
+          <label>Fotografía trasera del vehículo<input type="file" name="fotoTrasera" accept="image/jpeg,image/png,image/webp" required></label>
+          <label>Fotografía lateral (opcional)<input type="file" name="fotoLateral" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+      </section>
+      <section>
+        <h2><span>04</span> Observaciones</h2>
+        <label>Información adicional<textarea name="observaciones" rows="4" placeholder="Escriba alguna observación (opcional)"></textarea></label>
+      </section>
+      <p class="privacy">Antes de enviar, verifique que los datos y documentos sean correctos. La información se remitirá a la hoja de cálculo configurada por el administrador.</p>
+      <button id="submitBtn" type="submit">Enviar registro</button>
+      <p id="mensaje" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="admin">
+      <h2>Herramientas del administrador</h2>
+      <p>Descargue los registros guardados localmente en este navegador. Los envíos a Google Sheets se consultan directamente en la hoja configurada.</p>
+      <button type="button" class="secondary" id="excelBtn">Exportar registros locales a Excel</button>
+      <button type="button" class="ghost" id="clearBtn">Borrar registros locales de este navegador</button>
+      <p class="hint" id="localCount"></p>
+    </section>
+    <footer>Registro de vehículos · Formulario digital</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
