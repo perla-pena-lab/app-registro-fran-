@@ -1,7 +1,7 @@
 /*
  * CONFIGURACIÓN:
  * Pegue aquí la URL de implementación de Google Apps Script (termina en /exec).
- * Mientras esté vacía, el formulario NO enviará datos a Google Sheets.
+ * Por seguridad, no coloque aquí contraseñas ni claves privadas.
  */
 const GOOGLE_SCRIPT_URL = "";
 
@@ -67,23 +67,23 @@ form.addEventListener("submit", async (event) => {
   mensaje.style.color = "#475569";
   try {
     const payload = await preparePayload();
-    const response = await fetch(GOOGLE_SCRIPT_URL, {
+    // Apps Script no permite una respuesta CORS legible desde GitHub Pages.
+    // no-cors envía el registro, pero el navegador no puede verificar el resultado.
+    await fetch(GOOGLE_SCRIPT_URL, {
       method:"POST",
+      mode:"no-cors",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify(payload),
-      redirect:"follow"
+      body:JSON.stringify(payload)
     });
-    const result = await response.json();
-    if (!result.ok) throw new Error(result.error || "No se pudo guardar el registro.");
     const records = getRecords();
     records.push({...payload,fotos:Object.keys(payload.fotos)});
     localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
     form.reset();
-    mensaje.textContent = "Registro enviado y guardado correctamente en Google Sheets.";
-    mensaje.style.color = "#15803d";
+    mensaje.textContent = "Solicitud enviada. Por seguridad del navegador no podemos confirmar la recepción; revise Google Sheets antes de reenviar.";
+    mensaje.style.color = "#a16207";
     updateCount();
   } catch (error) {
-    mensaje.textContent = "No se pudo confirmar el envío: " + error.message + ". Verifique la conexión y la hoja antes de volver a enviarlo.";
+    mensaje.textContent = "No se pudo enviar la solicitud: " + error.message;
     mensaje.style.color = "#b91c1c";
   } finally {
     submitBtn.disabled = false;
