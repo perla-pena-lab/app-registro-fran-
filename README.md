@@ -335,4 +335,4 @@ document.getElementById("excelBtn").addEventListener("click", function() {
 });
 
 mostrarRegistros();
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYGL-pLWj8UABTNQntZl148wltgcfv2OAerIsxZuYiRMTgkWcV-XP2yd9qdkj_Bm8/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLrXtAeQC63-Ex-NjHoS8oI-BN9uRsUGtah5OcYC0tmesBdOTN2fqdy-w93wDOZ5GX/exec";
