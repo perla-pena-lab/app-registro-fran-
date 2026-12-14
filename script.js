@@ -1,10 +1,4 @@
-/*
- * CONFIGURACIÓN:
- * Pegue aquí la URL de implementación de Google Apps Script (termina en /exec).
- * Por seguridad, no coloque aquí contraseñas ni claves privadas.
- */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOlWaMkjvfbSTkFEykndJOxWRudQOwv-HgUDWmeJ4ut-wWOQ7Vjuzxfuepf8Qkdzgx/exec";
-
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbya5FCv1NAg2eVwoDhQxOnXUp8FpiwYVznjZkeTbV428CccKXGTgIxTbz6KpIWeGct_aA/exec";
 const form = document.getElementById("vehicleForm");
 const mensaje = document.getElementById("mensaje");
 const submitBtn = document.getElementById("submitBtn");
