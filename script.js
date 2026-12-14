@@ -1,4 +1,4 @@
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbya5FCv1NAg2eVwoDhQxOnXUp8FpiwYVznjZkeTbV428CccKXGTgIxTbz6KpIWeGct_aA/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoIdCUDLOOw8sJgvA7gJwHiyDg_iUcMVA58ddD1WC3Z6NxWt1RxtCvmfPRW9BVnCOZ/exec";
 const form = document.getElementById("vehicleForm");
 const mensaje = document.getElementById("mensaje");
 const submitBtn = document.getElementById("submitBtn");
