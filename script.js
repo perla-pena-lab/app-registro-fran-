@@ -13,7 +13,7 @@ function getRecords() {
   catch { return []; }
 }
 function updateCount() {
-  localCount.textContent = "Registros guardados en este navegador: " + getRecords().length;
+  if (localCount) localCount.textContent = "Registros guardados en este navegador: " + getRecords().length;
 }
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -55,8 +55,10 @@ form.addEventListener("submit", async (event) => {
     mensaje.style.color = "#b45309";
     return;
   }
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Enviando…";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando…";
+  }
   mensaje.textContent = "Preparando documentos…";
   mensaje.style.color = "#475569";
   try {
@@ -80,8 +82,10 @@ form.addEventListener("submit", async (event) => {
     mensaje.textContent = "No se pudo enviar la solicitud: " + error.message;
     mensaje.style.color = "#b91c1c";
   } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Enviar registro";
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar registro";
+    }
   }
 });
 excelBtn.addEventListener("click", () => {
@@ -98,7 +102,7 @@ excelBtn.addEventListener("click", () => {
   XLSX.utils.book_append_sheet(book,XLSX.utils.json_to_sheet(rows),"Vehiculos");
   XLSX.writeFile(book,"Registro_Vehiculos.xlsx");
 });
-clearBtn.addEventListener("click", () => {
+if (clearBtn) clearBtn.addEventListener("click", () => {
   if (!confirm("¿Borrar los registros locales de este navegador? Esto no elimina los datos de Google Sheets.")) return;
   localStorage.removeItem(STORAGE_KEY);
   updateCount();
